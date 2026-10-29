@@ -1,455 +1,6 @@
 {
     "projects": [
         {
-            "id": "imitation-learning-controller",
-            "number": "01",
-            "title": "Imitation Learning Tool",
-            "category": "Electrical",
-            "date": "Aug 2025",
-            "subtitle": "Custom PCB, firmware, and UI for a robot-arm training data collection tool",
-            "description": "Designed a ROS-enabled RP2040 controller from scratch across three PCB revisions. Now used in production to collect imitation learning data.",
-            "thumbnail": "images/Nupeak/Imitation Learning Controller.png",
-            "tags": [
-                "RP2040",
-                "KiCad",
-                "ROS Serial",
-                "Squareline Studio"
-            ],
-            "meta": {
-                "role": "Embedded Systems Intern",
-                "timeline": "3 months",
-                "teamSize": "Solo"
-            },
-            "techTags": [
-                "KiCad",
-                "RP2040",
-                "ROS Noetic",
-                "C#",
-                "Squareline Studio"
-            ],
-            "sections": [
-                {
-                    "type": "overview",
-                    "heading": "Overview",
-                    "content": "Nupeak Robotics needed a handheld tool to record human demonstrations for training robot arms. Over a three-month internship after my freshman year I designed the board, firmware, and UI from scratch, with no prior embedded systems experience. It now ships internally as the company's imitation learning data collection device."
-                },
-                {
-                    "type": "problem",
-                    "heading": "The Challenge",
-                    "content": "Design review with the CTO surfaced four problems with V1 that had to be solved without growing the board or slipping the timeline:",
-                    "bullets": [
-                        "Signal integrity issues risking dropped comms between the MCU and peripherals",
-                        "EMI from the motor driver threatening sensor accuracy",
-                        "Tight space for component placement and routing",
-                        "Losses on the stepped-down 12V → 5V / 3.3V power rails"
-                    ]
-                },
-                {
-                    "type": "technical",
-                    "heading": "Three Revisions",
-                    "content": "",
-                    "bullets": [
-                        "<strong>V1:</strong> first board from scratch in KiCad, RP2040, BLDC motor controller, TFT display, tactile buttons",
-                        "<strong>V2:</strong> smaller footprint, motor return paths separated from sensitive nets, widened power rails, 4-layer SGPS stackup, nothing routed under the USB differential pair",
-                        "<strong>V3:</strong> buck converter to cover the BLDC power budget, solder jumpers to reassign GPIO without a respin, haptics (LRA + driver), signals confined to outer layers"
-                    ]
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid-3",
-                    "images": [
-                        {
-                            "src": "images/Nupeak/NupeakV1.png",
-                            "alt": "V1 Main Controller PCB",
-                            "caption": "V1: first layout"
-                        },
-                        {
-                            "src": "images/Nupeak/NupeakV2.png",
-                            "alt": "PCB V2.0",
-                            "caption": "V2: refined routing and smaller footprint"
-                        },
-                        {
-                            "src": "images/Nupeak/NupeakV3.png",
-                            "alt": "PCB V3.0",
-                            "caption": "V3: buck converter, solder jumpers, haptics"
-                        }
-                    ]
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid-3",
-                    "images": [
-                        {
-                            "src": "images/Nupeak/Screen.png",
-                            "alt": "Power management schematic",
-                            "caption": "Power supply and voltage regulation"
-                        },
-                        {
-                            "src": "images/Nupeak/NupeakDPad.png",
-                            "alt": "Microcontroller schematic",
-                            "caption": "MCU and peripheral connections"
-                        },
-                        {
-                            "src": "images/Nupeak/NupeakTrig.png",
-                            "alt": "Sensor interface schematic",
-                            "caption": "Sensor interface and signal conditioning"
-                        }
-                    ]
-                },
-                {
-                    "type": "full-width-image",
-                    "src": "images/Nupeak/IMG_1456.jpeg",
-                    "alt": "Assembled PCB",
-                    "caption": "Fully assembled and tested board"
-                },
-                {
-                    "type": "overview",
-                    "heading": "Firmware & UI",
-                    "content": "",
-                    "bullets": [
-                        "<strong>Core 0:</strong> ROS Serial layer with custom service/client nodes exposing actuators and sensors to ROS Noetic",
-                        "<strong>Core 1:</strong> LVGL TFT interface built in SquareLine Studio for live status and control",
-                        "Splitting the cores keeps latency-sensitive I/O from ever blocking the render loop"
-                    ]
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid-2",
-                    "images": [
-                        {
-                            "src": "images/Nupeak/SquarelineUIV1.png",
-                            "alt": "UI V1",
-                            "caption": "V1 UI"
-                        },
-                        {
-                            "src": "images/Nupeak/SquarelineUIV2.png",
-                            "alt": "UI V2",
-                            "caption": "V2 UI: battery, tracking status, and recording count over ROS"
-                        }
-                    ]
-                },
-                {
-                    "type": "results",
-                    "heading": "Results",
-                    "content": "",
-                    "metrics": [
-                        {
-                            "value": "20s",
-                            "label": "Saved per recording"
-                        },
-                        {
-                            "value": "100%",
-                            "label": "PCB functional rate"
-                        },
-                        {
-                            "value": "7",
-                            "label": "Features added"
-                        }
-                    ]
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid-3",
-                    "images": [
-                        {
-                            "src": "images/Nupeak/Imitation Learning Controller.png",
-                            "alt": "Final integration",
-                            "caption": "Integrated into the imitation learning platform"
-                        },
-                        {
-                            "src": "images/Nupeak/Arduino.png",
-                            "alt": "Testing setup",
-                            "caption": "Bench testing with measurement equipment"
-                        },
-                        {
-                            "src": "images/Nupeak/test.jpeg",
-                            "alt": "LED RGB command test",
-                            "caption": "Testing LED RGB command"
-                        },
-                        {
-                            "src": "images/Nupeak/NupeakInject.png",
-                            "alt": "Injector board",
-                            "caption": "CAN + power injector board"
-                        },
-                        {
-                            "src": "images/Nupeak/fab.jpeg",
-                            "alt": "Fabrication",
-                            "caption": "Stencil fabrication"
-                        },
-                        {
-                            "src": "images/Nupeak/fab2.jpeg",
-                            "alt": "Assembled LED PCBs",
-                            "caption": "Assembled LED boards"
-                        },
-                        {
-                            "type": "video",
-                            "src": "images/Nupeak/mov1.MOV",
-                            "format": "mp4",
-                            "alt": "LVGL graphics test",
-                            "caption": "LVGL graphics export"
-                        },
-                        {
-                            "type": "video",
-                            "src": "images/Nupeak/mov2.MOV",
-                            "format": "mp4",
-                            "alt": "ROS Serial test",
-                            "caption": "ROS Serial test"
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "id": "system-on-module",
-            "number": "02",
-            "title": "System-on-Module",
-            "category": "Electrical",
-            "date": "Dec 2025",
-            "subtitle": "Compact RP2350B module for local joint control on a quadruped",
-            "description": "Stackable castellated module that puts a controller next to each actuator. Four revisions to keep signals clean amid twelve motors of PWM noise.",
-            "thumbnail": "images/Atombot/v3.png",
-            "tags": [
-                "RP2350B",
-                "KiCad"
-            ],
-            "meta": {
-                "role": "Hardware Engineer",
-                "timeline": "2 months",
-                "teamSize": "3"
-            },
-            "techTags": [
-                "RP2350B",
-                "KiCad"
-            ],
-            "sections": [
-                {
-                    "type": "overview",
-                    "heading": "Overview",
-                    "content": "Each joint on our quadruped needed its own local controller so the main processor wasn't handling every motor command. I designed a deliberately minimal RP2350B module (MCU, crystal, flash, nothing else) that stacks onto the main board through castellated edges and sits right next to the actuator."
-                },
-                {
-                    "type": "problem",
-                    "heading": "The Challenge",
-                    "content": "",
-                    "bullets": [
-                        "Twelve motors switching at high frequency, all coupling noise into everything nearby",
-                        "Module has to fit the tight space next to each joint",
-                        "High-speed inter-module comms that can't drop data",
-                        "Mechanical team needed castellated edges for board-to-board stacking"
-                    ]
-                },
-                {
-                    "type": "technical",
-                    "heading": "Approach",
-                    "content": "",
-                    "bullets": [
-                        "Length-matched, impedance-controlled differential pairs, since small timing skew means corrupted data",
-                        "Stitching vias throughout for clean return paths and lower EMI",
-                        "Separate power and ground planes so digital noise stays off sensitive nets",
-                        "Custom castellated footprint in V2, since no stock footprint fit our stacking scheme",
-                        "Power regulation and motor drivers stay on the carrier board, keeping the module simple"
-                    ]
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid-2",
-                    "images": [
-                        {
-                            "src": "images/Atombot/v1.png",
-                            "alt": "System-on-Module V1",
-                            "caption": "V1: RP2350B, external crystal, flash"
-                        },
-                        {
-                            "src": "images/Atombot/v1.1.png",
-                            "alt": "SoM V2",
-                            "caption": "V2: castellated edges for board-to-board stacking"
-                        },
-                        {
-                            "src": "images/Atombot/v2.png",
-                            "alt": "SoM V3",
-                            "caption": "V3: custom castellated footprint, optimized signal integrity"
-                        },
-                        {
-                            "src": "images/Atombot/v3.png",
-                            "alt": "Final SoM board",
-                            "caption": "Final board: improved component orientation"
-                        }
-                    ]
-                },
-                {
-                    "type": "results",
-                    "heading": "Results",
-                    "content": "",
-                    "metrics": [
-                        {
-                            "value": "4",
-                            "label": "Design iterations"
-                        },
-                        {
-                            "value": "4",
-                            "label": "Modules per robot"
-                        },
-                        {
-                            "value": "100%",
-                            "label": "First assembly success"
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "id": "d-stock-telemetry",
-            "number": "03",
-            "title": "D-Stock Racing Telemetry System",
-            "category": "Electrical",
-            "date": "Mar 2026",
-            "subtitle": "Cockpit and telemetry boards for a high-speed electric race boat",
-            "description": "Led cockpit board design in Altium: rigid-flex PCB, 48V to 3.3V power tree, full HV/LV isolation. Three revisions to survive vibration, water, and motor noise.",
-            "thumbnail": "images/UMEB/iso-cock.png",
-            "tags": [
-                "STM32F4",
-                "Rigid-Flex PCB",
-                "Altium",
-                "Iso CAN"
-            ],
-            "meta": {
-                "role": "Computing Hardware Lead",
-                "timeline": "5 months",
-                "teamSize": "3"
-            },
-            "techTags": [
-                "Altium Designer",
-                "STM32F4",
-                "Iso CAN",
-                "Antenna",
-                "SD Card"
-            ],
-            "sections": [
-                {
-                    "type": "overview",
-                    "heading": "Overview",
-                    "content": "I led the cockpit board through three revisions and contributed to the GPS/CAN telemetry board for D-Stock boat racing. The final cockpit board is a rigid-flex design with complete HV/LV galvanic isolation, 40% smaller than the version before it, with two connector failure points designed out entirely."
-                },
-                {
-                    "type": "problem",
-                    "heading": "The Challenge",
-                    "content": "",
-                    "bullets": [
-                        "Constant vibration and water exposure, where connectors were the obvious weak point",
-                        "A 48V motor bus sharing a board with 3.3V logic, with no ground loops",
-                        "GPS and CAN signals routed through a very electrically noisy environment"
-                    ]
-                },
-                {
-                    "type": "technical",
-                    "heading": "Three Revisions",
-                    "content": "",
-                    "bullets": [
-                        "<strong>V1:</strong> two-layer board, M12 marine connectors, DPDT relay for HV contactor control, SD card logging, basic HV/LV separation",
-                        "<strong>V2:</strong> split HV and LV onto stacked boards joined by FFC, buffered SD card signals for reliability at speed, series resistor on the crystal for stability",
-                        "<strong>V3:</strong> rigid-flex construction removing two connector failure points, full galvanic isolation, 40% smaller, ground-plane cutouts under switching regulators, BJT LED drivers protecting the GPIO"
-                    ]
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid-3",
-                    "images": [
-                        {
-                            "src": "images/UMEB/v1.png",
-                            "alt": "Version 1 PCB",
-                            "caption": "V1: two-layer, M12 connectors, DPDT relay"
-                        },
-                        {
-                            "src": "images/UMEB/v2.png",
-                            "alt": "Version 2 PCB",
-                            "caption": "V2: stacked boards, FFC link, full HV/LV split"
-                        },
-                        {
-                            "src": "images/UMEB/iso-cock.png",
-                            "alt": "V3 3D Rendering",
-                            "caption": "V3: rigid-flex with integrated isolation"
-                        }
-                    ]
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid-2",
-                    "images": [
-                        {
-                            "src": "images/UMEB/v1a.jpg",
-                            "alt": "V1 assembled board",
-                            "caption": "V1 assembled and bench-tested"
-                        },
-                        {
-                            "src": "images/UMEB/v2t.png",
-                            "alt": "V2 assembled board",
-                            "caption": "V2 assembled and bench-tested"
-                        }
-                    ]
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid-2",
-                    "images": [
-                        {
-                            "src": "images/UMEB/view1.png",
-                            "alt": "V3 Assembled Board",
-                            "caption": "V3 production board"
-                        },
-                        {
-                            "src": "images/UMEB/view2.png",
-                            "alt": "V3 Assembled Board",
-                            "caption": "V3 production board, 40% more compact than V2"
-                        }
-                    ]
-                },
-                {
-                    "type": "technical",
-                    "heading": "Telemetry Board",
-                    "content": "",
-                    "bullets": [
-                        "50Ω microstrip GPS antenna trace with load termination, impedance matched from module to connector to kill reflections",
-                        "120Ω differential CAN with optocoupler isolation, placed away from switching supplies"
-                    ]
-                },
-                {
-                    "type": "gallery",
-                    "layout": "side-by-side",
-                    "images": [
-                        {
-                            "src": "images/UMEB/telem.png",
-                            "alt": "Telemetry Board",
-                            "caption": "Telemetry board: impedance-matched GPS antenna trace and optocoupled CAN"
-                        }
-                    ]
-                },
-                {
-                    "type": "results",
-                    "heading": "Results",
-                    "content": "",
-                    "metrics": [
-                        {
-                            "value": "3",
-                            "label": "Design iterations"
-                        },
-                        {
-                            "value": "40%",
-                            "label": "Size reduction (V3)"
-                        },
-                        {
-                            "value": "10+",
-                            "label": "End users"
-                        }
-                    ]
-                },
-                {
-                    "type": "learnings",
-                    "heading": "Takeaway",
-                    "content": "Physically separating HV and LV beat any amount of clever layout on a shared board, and moving to rigid-flex removed an entire category of failure (connectors shaking loose) for a cost the vibration environment easily justified. Currently in assembly and enclosure design, with on-water testing next."
-                }
-            ]
-        },
-        {
             "id": "supercapacitor-power-module",
             "number": "04",
             "title": "Super Capacitor Power Module",
@@ -539,277 +90,6 @@
                         {
                             "value": "TBD",
                             "label": "Competition result"
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "id": "clearpath",
-            "number": "08",
-            "title": "Clarus",
-            "category": "Software",
-            "date": "Jun 2026",
-            "subtitle": "Routing for large vehicles built on measured LiDAR reality, not a restriction database",
-            "description": "2nd place ($3,000) at the CYVL Hackathon. A 6-hour solo build that checks whether a fire truck can physically clear each turn, and reroutes when it can't.",
-            "github": "https://github.com/yuankev-sudo/CYVL-Hackathon",
-            "thumbnail": "images/CYVL-Hack/Main Web Page.png",
-            "tags": [
-                "Python",
-                "FastAPI",
-                "Leaflet.js",
-                "Autodesk APS",
-                "CYVL"
-            ],
-            "meta": {
-                "role": "Full-Stack Developer",
-                "timeline": "6 hours",
-                "teamSize": "Solo"
-            },
-            "techTags": [
-                "Python",
-                "FastAPI",
-                "Shapely",
-                "Leaflet.js",
-                "Autodesk APS",
-                "CYVL LiDAR"
-            ],
-            "sections": [
-                {
-                    "type": "overview",
-                    "heading": "Overview",
-                    "content": "Google Maps, Waze, and Route4Me route trucks off reported restriction databases, not measured road reality. Clarus routes off CYVL LiDAR data for Somerville, MA, checking each turn's swept path against real intersection geometry and obstacles like trees and utility poles, then rerouting around turns the vehicle physically cannot make. Built solo in six hours; 2nd of 12 teams."
-                },
-                {
-                    "type": "video",
-                    "heading": "Demo",
-                    "caption": "Routing a fire truck through Somerville. The Large Vehicle profile flags a failing intersection and reroutes automatically.",
-                    "youtube": "CS9W8MGKsOE"
-                },
-                {
-                    "type": "problem",
-                    "heading": "The Challenge",
-                    "content": "",
-                    "bullets": [
-                        "Restriction databases carry wrong lane widths and missing turn restrictions, so GPS confidently sends a ladder truck into a corner it can't clear",
-                        "No off-the-shelf tool checks a specific vehicle's swept path against a specific intersection's real geometry",
-                        "Everything had to be derived: turning radii from AASHTO dimensions, road widths from centerlines, clearance from LiDAR asset positions"
-                    ]
-                },
-                {
-                    "type": "technical",
-                    "heading": "How It Works",
-                    "content": "",
-                    "bullets": [
-                        "<strong>Road graph:</strong> 1,535 nodes and 2,160 edges from CYVL centerlines, with 890 segments joined to PCI pavement scores",
-                        "<strong>Turn check:</strong> computes the deviation angle and available radius at every intersection, compares against the vehicle's outer swing radius, returns pass / tight / fail with a plain-English reason",
-                        "<strong>Three profiles</strong> on one Dijkstra core: Fastest (distance), Smoothest (PCI penalty, for ambulances), Large Vehicle (blocks failing intersections, then reroutes)",
-                        "<strong>Swept path:</strong> via Autodesk APS, with a Shapely fallback that stays functional end-to-end so development never blocked on the API"
-                    ]
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid-3",
-                    "images": [
-                        {
-                            "src": "images/CYVL-Hack/Main Web Page.png",
-                            "alt": "Clarus routing UI",
-                            "caption": "Three routing profiles compared live, with orange markers flagging tight or failing intersections"
-                        },
-                        {
-                            "src": "images/CYVL-Hack/Lidar Demo Segment.png",
-                            "alt": "Route segment with LiDAR clearance check",
-                            "caption": "Segment with 7.25 m measured overhead clearance"
-                        },
-                        {
-                            "src": "images/CYVL-Hack/Lidar Point Cloud .png",
-                            "alt": "LiDAR point cloud overhead clearance",
-                            "caption": "Point cloud of the Mystic Ave viaduct, where all four AASHTO design vehicles pass"
-                        }
-                    ]
-                },
-                {
-                    "type": "results",
-                    "heading": "Results",
-                    "content": "",
-                    "metrics": [
-                        {
-                            "value": "2nd / 12",
-                            "label": "Hackathon placement"
-                        },
-                        {
-                            "value": "$3,000",
-                            "label": "Prize won"
-                        },
-                        {
-                            "value": "6 hrs",
-                            "label": "End-to-end build"
-                        }
-                    ]
-                },
-                {
-                    "type": "learnings",
-                    "heading": "Takeaway",
-                    "content": "Pavement condition and turn geometry are properties you have to measure, since they can't be crowd-sourced or inferred from map data. The turn feasibility math was the hardest part: correctly orienting entry and exit polyline vectors relative to the intersection node, where small direction bugs produced nonsensical angles."
-                }
-            ]
-        },
-        {
-            "id": "laminar-ipc",
-            "number": "05",
-            "title": "Next-Gen Industrial Gateway",
-            "category": "Mechanical",
-            "date": "Aug 2026",
-            "subtitle": "Next-generation edge compute hardware for Laminar's sensors",
-            "description": "Compact IP67 enclosure for an off-the-shelf industrial PC, taken from CAD through CNC machining, assembly, and thermal validation.",
-            "thumbnail": "images/Laminar-IPC/assembled-display.jpg",
-            "tags": [
-                "Enclosure Design",
-                "CNC",
-                "Thermal Testing",
-                "SolidWorks"
-            ],
-            "meta": {
-                "role": "Hardware Engineering Intern",
-                "timeline": "4 months",
-                "teamSize": "Solo"
-            },
-            "techTags": [
-                "SolidWorks",
-                "CNC Machining",
-                "Thermal Validation",
-                "Sheet Metal"
-            ],
-            "sections": [
-                {
-                    "type": "overview",
-                    "heading": "Overview",
-                    "content": "Laminar's previous gateway ran on custom compute modules designed from scratch, but they were hard to manufacture and their performance didn't justify the cost. The company is switching to off-the-shelf (OTS) industrial PCs, and my task was to design a compact enclosure for them with good heat dissipation."
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid-3",
-                    "images": [
-                        {
-                            "src": "images/Laminar-IPC/enclosure-cad-closed.png",
-                            "alt": "V1 enclosure CAD, closed",
-                            "caption": "V1: clear-lid enclosure with external heat sink"
-                        },
-                        {
-                            "src": "images/Laminar-IPC/enclosure-cad-open.png",
-                            "alt": "V1 enclosure CAD, open",
-                            "caption": "V1 internals"
-                        },
-                        {
-                            "src": "images/Laminar-IPC/bench-unit.jpg",
-                            "alt": "V1 assembled unit",
-                            "caption": "V1 assembled"
-                        }
-                    ]
-                },
-                {
-                    "type": "problem",
-                    "heading": "The Challenge",
-                    "content": "These high-performance IPCs generate significant heat under load. They also sit directly on factory floors next to CIP lines, so the enclosure has to meet IP67:",
-                    "bullets": [
-                        "<strong>Watertight:</strong> fully sealed to IP67",
-                        "<strong>Heat dissipation:</strong> keeps the IPC cool under sustained load",
-                        "<strong>Compact packaging:</strong> small, and laid out for easy assembly"
-                    ]
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid-2",
-                    "images": [
-                        {
-                            "src": "images/Laminar-IPC/mounting-plate.png",
-                            "alt": "Mounting plate drawing",
-                            "caption": "Sheet metal mounting plate design"
-                        },
-                        {
-                            "src": "images/Laminar-IPC/cnc-machining.jpg",
-                            "alt": "CNC machining the plate",
-                            "caption": "CNC-machined double-D keyholes for the Ethernet bulkhead connectors"
-                        }
-                    ]
-                },
-                {
-                    "type": "video",
-                    "heading": "Fabrication",
-                    "content": "",
-                    "caption": "CNC milling a reflow jig",
-                    "src": "images/Laminar-IPC/cnc-milling.mp4",
-                    "format": "mp4"
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid-3",
-                    "images": [
-                        {
-                            "src": "images/Laminar-IPC/enclosure-cad-internal.png",
-                            "alt": "V2 enclosure CAD, internals",
-                            "caption": "V2 final CAD"
-                        },
-                        {
-                            "src": "images/Laminar-IPC/enclosure-connectors.jpg",
-                            "alt": "V2 enclosure with connectors",
-                            "caption": "V2 internal packaging"
-                        },
-                        {
-                            "src": "images/Laminar-IPC/assembled-display.jpg",
-                            "alt": "V2 assembled unit with display",
-                            "caption": "V2 assembled"
-                        }
-                    ]
-                },
-                {
-                    "type": "overview",
-                    "heading": "Thermal Validation",
-                    "content": "The graphs below compare the two versions. V2's aluminum enclosure and internal circulation fan ran significantly cooler, thanks to better internal convection, higher thermal mass, and higher thermal conductivity. Even over a run twice as long, V2 peaked 13 °C lower."
-                },
-                {
-                    "type": "gallery",
-                    "layout": "grid-2",
-                    "images": [
-                        {
-                            "src": "images/Laminar-IPC/thermal-60h.png",
-                            "alt": "V1 60-minute thermal log",
-                            "caption": "V1: 60-minute run, 94.0 °C peak"
-                        },
-                        {
-                            "src": "images/Laminar-IPC/thermal-120h.png",
-                            "alt": "V2 128-minute thermal log",
-                            "caption": "V2: 128-minute run, 81.0 °C peak"
-                        }
-                    ]
-                },
-                {
-                    "type": "results",
-                    "heading": "Results",
-                    "content": "The V2 enclosure is now deployed at a real customer site.",
-                    "metrics": [
-                        {
-                            "value": "Deployed",
-                            "label": "At a customer site"
-                        },
-                        {
-                            "value": "End-to-end",
-                            "label": "CAD to deployment"
-                        },
-                        {
-                            "value": "40 °C",
-                            "label": "Ambient temperature tolerance"
-                        }
-                    ]
-                },
-                {
-                    "type": "gallery",
-                    "layout": "side-by-side",
-                    "images": [
-                        {
-                            "src": "images/Laminar-IPC/Picture1.jpg",
-                            "alt": "Team selfie at the customer site",
-                            "caption": "The team on deployment day"
                         }
                     ]
                 }
@@ -1120,6 +400,726 @@
                         {
                             "value": "~$0.50",
                             "label": "Component cost"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "d-stock-telemetry",
+            "number": "03",
+            "title": "D-Stock Racing Telemetry System",
+            "category": "Electrical",
+            "date": "Mar 2026",
+            "subtitle": "Cockpit and telemetry boards for a high-speed electric race boat",
+            "description": "Led cockpit board design in Altium: rigid-flex PCB, 48V to 3.3V power tree, full HV/LV isolation. Three revisions to survive vibration, water, and motor noise.",
+            "thumbnail": "images/UMEB/iso-cock.png",
+            "tags": [
+                "STM32F4",
+                "Rigid-Flex PCB",
+                "Altium",
+                "Iso CAN"
+            ],
+            "meta": {
+                "role": "Computing Hardware Lead",
+                "timeline": "5 months",
+                "teamSize": "3"
+            },
+            "techTags": [
+                "Altium Designer",
+                "STM32F4",
+                "Iso CAN",
+                "Antenna",
+                "SD Card"
+            ],
+            "sections": [
+                {
+                    "type": "overview",
+                    "heading": "Overview",
+                    "content": "I led the cockpit board through three revisions and contributed to the GPS/CAN telemetry board for D-Stock boat racing. The final cockpit board is a rigid-flex design with complete HV/LV galvanic isolation, 40% smaller than the version before it, with two connector failure points designed out entirely."
+                },
+                {
+                    "type": "problem",
+                    "heading": "The Challenge",
+                    "content": "",
+                    "bullets": [
+                        "Constant vibration and water exposure, where connectors were the obvious weak point",
+                        "A 48V motor bus sharing a board with 3.3V logic, with no ground loops",
+                        "GPS and CAN signals routed through a very electrically noisy environment"
+                    ]
+                },
+                {
+                    "type": "technical",
+                    "heading": "Three Revisions",
+                    "content": "",
+                    "bullets": [
+                        "<strong>V1:</strong> two-layer board, M12 marine connectors, DPDT relay for HV contactor control, SD card logging, basic HV/LV separation",
+                        "<strong>V2:</strong> split HV and LV onto stacked boards joined by FFC, buffered SD card signals for reliability at speed, series resistor on the crystal for stability",
+                        "<strong>V3:</strong> rigid-flex construction removing two connector failure points, full galvanic isolation, 40% smaller, ground-plane cutouts under switching regulators, BJT LED drivers protecting the GPIO"
+                    ]
+                },
+                {
+                    "type": "gallery",
+                    "layout": "grid-3",
+                    "images": [
+                        {
+                            "src": "images/UMEB/v1.png",
+                            "alt": "Version 1 PCB",
+                            "caption": "V1: two-layer, M12 connectors, DPDT relay"
+                        },
+                        {
+                            "src": "images/UMEB/v2.png",
+                            "alt": "Version 2 PCB",
+                            "caption": "V2: stacked boards, FFC link, full HV/LV split"
+                        },
+                        {
+                            "src": "images/UMEB/iso-cock.png",
+                            "alt": "V3 3D Rendering",
+                            "caption": "V3: rigid-flex with integrated isolation"
+                        }
+                    ]
+                },
+                {
+                    "type": "gallery",
+                    "layout": "grid-2",
+                    "images": [
+                        {
+                            "src": "images/UMEB/v1a.jpg",
+                            "alt": "V1 assembled board",
+                            "caption": "V1 assembled and bench-tested"
+                        },
+                        {
+                            "src": "images/UMEB/v2t.png",
+                            "alt": "V2 assembled board",
+                            "caption": "V2 assembled and bench-tested"
+                        }
+                    ]
+                },
+                {
+                    "type": "gallery",
+                    "layout": "grid-2",
+                    "images": [
+                        {
+                            "src": "images/UMEB/view1.png",
+                            "alt": "V3 Assembled Board",
+                            "caption": "V3 production board"
+                        },
+                        {
+                            "src": "images/UMEB/view2.png",
+                            "alt": "V3 Assembled Board",
+                            "caption": "V3 production board, 40% more compact than V2"
+                        }
+                    ]
+                },
+                {
+                    "type": "technical",
+                    "heading": "Telemetry Board",
+                    "content": "",
+                    "bullets": [
+                        "50Ω microstrip GPS antenna trace with load termination, impedance matched from module to connector to kill reflections",
+                        "120Ω differential CAN with optocoupler isolation, placed away from switching supplies"
+                    ]
+                },
+                {
+                    "type": "gallery",
+                    "layout": "side-by-side",
+                    "images": [
+                        {
+                            "src": "images/UMEB/telem.png",
+                            "alt": "Telemetry Board",
+                            "caption": "Telemetry board: impedance-matched GPS antenna trace and optocoupled CAN"
+                        }
+                    ]
+                },
+                {
+                    "type": "results",
+                    "heading": "Results",
+                    "content": "",
+                    "metrics": [
+                        {
+                            "value": "3",
+                            "label": "Design iterations"
+                        },
+                        {
+                            "value": "40%",
+                            "label": "Size reduction (V3)"
+                        },
+                        {
+                            "value": "10+",
+                            "label": "End users"
+                        }
+                    ]
+                },
+                {
+                    "type": "learnings",
+                    "heading": "Takeaway",
+                    "content": "Physically separating HV and LV beat any amount of clever layout on a shared board, and moving to rigid-flex removed an entire category of failure (connectors shaking loose) for a cost the vibration environment easily justified. Currently in assembly and enclosure design, with on-water testing next."
+                }
+            ]
+        },
+        {
+            "id": "clearpath",
+            "number": "08",
+            "title": "Clarus",
+            "category": "Software",
+            "date": "Jun 2026",
+            "subtitle": "Routing for large vehicles built on measured LiDAR reality, not a restriction database",
+            "description": "2nd place ($3,000) at the CYVL Hackathon. A 6-hour solo build that checks whether a fire truck can physically clear each turn, and reroutes when it can't.",
+            "github": "https://github.com/yuankev-sudo/CYVL-Hackathon",
+            "thumbnail": "images/CYVL-Hack/Main Web Page.png",
+            "tags": [
+                "Python",
+                "FastAPI",
+                "Leaflet.js",
+                "Autodesk APS",
+                "CYVL"
+            ],
+            "meta": {
+                "role": "Full-Stack Developer",
+                "timeline": "6 hours",
+                "teamSize": "Solo"
+            },
+            "techTags": [
+                "Python",
+                "FastAPI",
+                "Shapely",
+                "Leaflet.js",
+                "Autodesk APS",
+                "CYVL LiDAR"
+            ],
+            "sections": [
+                {
+                    "type": "overview",
+                    "heading": "Overview",
+                    "content": "Google Maps, Waze, and Route4Me route trucks off reported restriction databases, not measured road reality. Clarus routes off CYVL LiDAR data for Somerville, MA, checking each turn's swept path against real intersection geometry and obstacles like trees and utility poles, then rerouting around turns the vehicle physically cannot make. Built solo in six hours; 2nd of 12 teams."
+                },
+                {
+                    "type": "video",
+                    "heading": "Demo",
+                    "caption": "Routing a fire truck through Somerville. The Large Vehicle profile flags a failing intersection and reroutes automatically.",
+                    "youtube": "CS9W8MGKsOE"
+                },
+                {
+                    "type": "problem",
+                    "heading": "The Challenge",
+                    "content": "",
+                    "bullets": [
+                        "Restriction databases carry wrong lane widths and missing turn restrictions, so GPS confidently sends a ladder truck into a corner it can't clear",
+                        "No off-the-shelf tool checks a specific vehicle's swept path against a specific intersection's real geometry",
+                        "Everything had to be derived: turning radii from AASHTO dimensions, road widths from centerlines, clearance from LiDAR asset positions"
+                    ]
+                },
+                {
+                    "type": "technical",
+                    "heading": "How It Works",
+                    "content": "",
+                    "bullets": [
+                        "<strong>Road graph:</strong> 1,535 nodes and 2,160 edges from CYVL centerlines, with 890 segments joined to PCI pavement scores",
+                        "<strong>Turn check:</strong> computes the deviation angle and available radius at every intersection, compares against the vehicle's outer swing radius, returns pass / tight / fail with a plain-English reason",
+                        "<strong>Three profiles</strong> on one Dijkstra core: Fastest (distance), Smoothest (PCI penalty, for ambulances), Large Vehicle (blocks failing intersections, then reroutes)",
+                        "<strong>Swept path:</strong> via Autodesk APS, with a Shapely fallback that stays functional end-to-end so development never blocked on the API"
+                    ]
+                },
+                {
+                    "type": "gallery",
+                    "layout": "grid-3",
+                    "images": [
+                        {
+                            "src": "images/CYVL-Hack/Main Web Page.png",
+                            "alt": "Clarus routing UI",
+                            "caption": "Three routing profiles compared live, with orange markers flagging tight or failing intersections"
+                        },
+                        {
+                            "src": "images/CYVL-Hack/Lidar Demo Segment.png",
+                            "alt": "Route segment with LiDAR clearance check",
+                            "caption": "Segment with 7.25 m measured overhead clearance"
+                        },
+                        {
+                            "src": "images/CYVL-Hack/Lidar Point Cloud .png",
+                            "alt": "LiDAR point cloud overhead clearance",
+                            "caption": "Point cloud of the Mystic Ave viaduct, where all four AASHTO design vehicles pass"
+                        }
+                    ]
+                },
+                {
+                    "type": "results",
+                    "heading": "Results",
+                    "content": "",
+                    "metrics": [
+                        {
+                            "value": "2nd / 12",
+                            "label": "Hackathon placement"
+                        },
+                        {
+                            "value": "$3,000",
+                            "label": "Prize won"
+                        },
+                        {
+                            "value": "6 hrs",
+                            "label": "End-to-end build"
+                        }
+                    ]
+                },
+                {
+                    "type": "learnings",
+                    "heading": "Takeaway",
+                    "content": "Pavement condition and turn geometry are properties you have to measure, since they can't be crowd-sourced or inferred from map data. The turn feasibility math was the hardest part: correctly orienting entry and exit polyline vectors relative to the intersection node, where small direction bugs produced nonsensical angles."
+                }
+            ]
+        },
+        {
+            "id": "laminar-ipc",
+            "number": "05",
+            "title": "Next-Gen Industrial Gateway",
+            "category": "Mechanical",
+            "date": "Aug 2026",
+            "subtitle": "Next-generation edge compute hardware for Laminar's sensors",
+            "description": "Compact IP67 enclosure for an off-the-shelf industrial PC, taken from CAD through CNC machining, assembly, and thermal validation.",
+            "thumbnail": "images/Laminar-IPC/assembled-display.jpg",
+            "tags": [
+                "Enclosure Design",
+                "CNC",
+                "Thermal Testing",
+                "SolidWorks"
+            ],
+            "meta": {
+                "role": "Hardware Engineering Intern",
+                "timeline": "4 months",
+                "teamSize": "Solo"
+            },
+            "techTags": [
+                "SolidWorks",
+                "CNC Machining",
+                "Thermal Validation",
+                "Sheet Metal"
+            ],
+            "sections": [
+                {
+                    "type": "overview",
+                    "heading": "Overview",
+                    "content": "Laminar's previous gateway ran on custom compute modules designed from scratch, but they were hard to manufacture and their performance didn't justify the cost. The company is switching to off-the-shelf (OTS) industrial PCs, and my task was to design a compact enclosure for them with good heat dissipation."
+                },
+                {
+                    "type": "gallery",
+                    "layout": "grid-3",
+                    "images": [
+                        {
+                            "src": "images/Laminar-IPC/enclosure-cad-closed.png",
+                            "alt": "V1 enclosure CAD, closed",
+                            "caption": "V1: clear-lid enclosure with external heat sink"
+                        },
+                        {
+                            "src": "images/Laminar-IPC/enclosure-cad-open.png",
+                            "alt": "V1 enclosure CAD, open",
+                            "caption": "V1 internals"
+                        },
+                        {
+                            "src": "images/Laminar-IPC/bench-unit.jpg",
+                            "alt": "V1 assembled unit",
+                            "caption": "V1 assembled"
+                        }
+                    ]
+                },
+                {
+                    "type": "problem",
+                    "heading": "The Challenge",
+                    "content": "These high-performance IPCs generate significant heat under load. They also sit directly on factory floors next to CIP lines, so the enclosure has to meet IP67:",
+                    "bullets": [
+                        "<strong>Watertight:</strong> fully sealed to IP67",
+                        "<strong>Heat dissipation:</strong> keeps the IPC cool under sustained load",
+                        "<strong>Compact packaging:</strong> small, and laid out for easy assembly"
+                    ]
+                },
+                {
+                    "type": "gallery",
+                    "layout": "grid-2",
+                    "images": [
+                        {
+                            "src": "images/Laminar-IPC/mounting-plate.png",
+                            "alt": "Mounting plate drawing",
+                            "caption": "Sheet metal mounting plate design"
+                        },
+                        {
+                            "src": "images/Laminar-IPC/cnc-machining.jpg",
+                            "alt": "CNC machining the plate",
+                            "caption": "CNC-machined double-D keyholes for the Ethernet bulkhead connectors"
+                        }
+                    ]
+                },
+                {
+                    "type": "video",
+                    "heading": "Fabrication",
+                    "content": "",
+                    "caption": "CNC milling a reflow jig",
+                    "src": "images/Laminar-IPC/cnc-milling.mp4",
+                    "format": "mp4"
+                },
+                {
+                    "type": "gallery",
+                    "layout": "grid-3",
+                    "images": [
+                        {
+                            "src": "images/Laminar-IPC/enclosure-cad-internal.png",
+                            "alt": "V2 enclosure CAD, internals",
+                            "caption": "V2 final CAD"
+                        },
+                        {
+                            "src": "images/Laminar-IPC/enclosure-connectors.jpg",
+                            "alt": "V2 enclosure with connectors",
+                            "caption": "V2 internal packaging"
+                        },
+                        {
+                            "src": "images/Laminar-IPC/assembled-display.jpg",
+                            "alt": "V2 assembled unit with display",
+                            "caption": "V2 assembled"
+                        }
+                    ]
+                },
+                {
+                    "type": "overview",
+                    "heading": "Thermal Validation",
+                    "content": "The graphs below compare the two versions. V2's aluminum enclosure and internal circulation fan ran significantly cooler, thanks to better internal convection, higher thermal mass, and higher thermal conductivity. Even over a run twice as long, V2 peaked 13 °C lower."
+                },
+                {
+                    "type": "gallery",
+                    "layout": "grid-2",
+                    "images": [
+                        {
+                            "src": "images/Laminar-IPC/thermal-60h.png",
+                            "alt": "V1 60-minute thermal log",
+                            "caption": "V1: 60-minute run, 94.0 °C peak"
+                        },
+                        {
+                            "src": "images/Laminar-IPC/thermal-120h.png",
+                            "alt": "V2 128-minute thermal log",
+                            "caption": "V2: 128-minute run, 81.0 °C peak"
+                        }
+                    ]
+                },
+                {
+                    "type": "results",
+                    "heading": "Results",
+                    "content": "The V2 enclosure is now deployed at a real customer site.",
+                    "metrics": [
+                        {
+                            "value": "Deployed",
+                            "label": "At a customer site"
+                        },
+                        {
+                            "value": "End-to-end",
+                            "label": "CAD to deployment"
+                        },
+                        {
+                            "value": "40 °C",
+                            "label": "Ambient temperature tolerance"
+                        }
+                    ]
+                },
+                {
+                    "type": "gallery",
+                    "layout": "side-by-side",
+                    "images": [
+                        {
+                            "src": "images/Laminar-IPC/Picture1.jpg",
+                            "alt": "Team selfie at the customer site",
+                            "caption": "The team on deployment day"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "system-on-module",
+            "number": "02",
+            "title": "System-on-Module",
+            "category": "Electrical",
+            "date": "Dec 2025",
+            "subtitle": "Compact RP2350B module for local joint control on a quadruped",
+            "description": "Stackable castellated module that puts a controller next to each actuator. Four revisions to keep signals clean amid twelve motors of PWM noise.",
+            "thumbnail": "images/Atombot/v3.png",
+            "tags": [
+                "RP2350B",
+                "KiCad"
+            ],
+            "meta": {
+                "role": "Hardware Engineer",
+                "timeline": "2 months",
+                "teamSize": "3"
+            },
+            "techTags": [
+                "RP2350B",
+                "KiCad"
+            ],
+            "sections": [
+                {
+                    "type": "overview",
+                    "heading": "Overview",
+                    "content": "Each joint on our quadruped needed its own local controller so the main processor wasn't handling every motor command. I designed a deliberately minimal RP2350B module (MCU, crystal, flash, nothing else) that stacks onto the main board through castellated edges and sits right next to the actuator."
+                },
+                {
+                    "type": "problem",
+                    "heading": "The Challenge",
+                    "content": "",
+                    "bullets": [
+                        "Twelve motors switching at high frequency, all coupling noise into everything nearby",
+                        "Module has to fit the tight space next to each joint",
+                        "High-speed inter-module comms that can't drop data",
+                        "Mechanical team needed castellated edges for board-to-board stacking"
+                    ]
+                },
+                {
+                    "type": "technical",
+                    "heading": "Approach",
+                    "content": "",
+                    "bullets": [
+                        "Length-matched, impedance-controlled differential pairs, since small timing skew means corrupted data",
+                        "Stitching vias throughout for clean return paths and lower EMI",
+                        "Separate power and ground planes so digital noise stays off sensitive nets",
+                        "Custom castellated footprint in V2, since no stock footprint fit our stacking scheme",
+                        "Power regulation and motor drivers stay on the carrier board, keeping the module simple"
+                    ]
+                },
+                {
+                    "type": "gallery",
+                    "layout": "grid-2",
+                    "images": [
+                        {
+                            "src": "images/Atombot/v1.png",
+                            "alt": "System-on-Module V1",
+                            "caption": "V1: RP2350B, external crystal, flash"
+                        },
+                        {
+                            "src": "images/Atombot/v1.1.png",
+                            "alt": "SoM V2",
+                            "caption": "V2: castellated edges for board-to-board stacking"
+                        },
+                        {
+                            "src": "images/Atombot/v2.png",
+                            "alt": "SoM V3",
+                            "caption": "V3: custom castellated footprint, optimized signal integrity"
+                        },
+                        {
+                            "src": "images/Atombot/v3.png",
+                            "alt": "Final SoM board",
+                            "caption": "Final board: improved component orientation"
+                        }
+                    ]
+                },
+                {
+                    "type": "results",
+                    "heading": "Results",
+                    "content": "",
+                    "metrics": [
+                        {
+                            "value": "4",
+                            "label": "Design iterations"
+                        },
+                        {
+                            "value": "4",
+                            "label": "Modules per robot"
+                        },
+                        {
+                            "value": "100%",
+                            "label": "First assembly success"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "imitation-learning-controller",
+            "number": "01",
+            "title": "Imitation Learning Tool",
+            "category": "Electrical",
+            "date": "Aug 2025",
+            "subtitle": "Custom PCB, firmware, and UI for a robot-arm training data collection tool",
+            "description": "Designed a ROS-enabled RP2040 controller from scratch across three PCB revisions. Now used in production to collect imitation learning data.",
+            "thumbnail": "images/Nupeak/Imitation Learning Controller.png",
+            "tags": [
+                "RP2040",
+                "KiCad",
+                "ROS Serial",
+                "Squareline Studio"
+            ],
+            "meta": {
+                "role": "Embedded Systems Intern",
+                "timeline": "3 months",
+                "teamSize": "Solo"
+            },
+            "techTags": [
+                "KiCad",
+                "RP2040",
+                "ROS Noetic",
+                "C#",
+                "Squareline Studio"
+            ],
+            "sections": [
+                {
+                    "type": "overview",
+                    "heading": "Overview",
+                    "content": "Nupeak Robotics needed a handheld tool to record human demonstrations for training robot arms. Over a three-month internship after my freshman year I designed the board, firmware, and UI from scratch, with no prior embedded systems experience. It now ships internally as the company's imitation learning data collection device."
+                },
+                {
+                    "type": "problem",
+                    "heading": "The Challenge",
+                    "content": "Design review with the CTO surfaced four problems with V1 that had to be solved without growing the board or slipping the timeline:",
+                    "bullets": [
+                        "Signal integrity issues risking dropped comms between the MCU and peripherals",
+                        "EMI from the motor driver threatening sensor accuracy",
+                        "Tight space for component placement and routing",
+                        "Losses on the stepped-down 12V → 5V / 3.3V power rails"
+                    ]
+                },
+                {
+                    "type": "technical",
+                    "heading": "Three Revisions",
+                    "content": "",
+                    "bullets": [
+                        "<strong>V1:</strong> first board from scratch in KiCad, RP2040, BLDC motor controller, TFT display, tactile buttons",
+                        "<strong>V2:</strong> smaller footprint, motor return paths separated from sensitive nets, widened power rails, 4-layer SGPS stackup, nothing routed under the USB differential pair",
+                        "<strong>V3:</strong> buck converter to cover the BLDC power budget, solder jumpers to reassign GPIO without a respin, haptics (LRA + driver), signals confined to outer layers"
+                    ]
+                },
+                {
+                    "type": "gallery",
+                    "layout": "grid-3",
+                    "images": [
+                        {
+                            "src": "images/Nupeak/NupeakV1.png",
+                            "alt": "V1 Main Controller PCB",
+                            "caption": "V1: first layout"
+                        },
+                        {
+                            "src": "images/Nupeak/NupeakV2.png",
+                            "alt": "PCB V2.0",
+                            "caption": "V2: refined routing and smaller footprint"
+                        },
+                        {
+                            "src": "images/Nupeak/NupeakV3.png",
+                            "alt": "PCB V3.0",
+                            "caption": "V3: buck converter, solder jumpers, haptics"
+                        }
+                    ]
+                },
+                {
+                    "type": "gallery",
+                    "layout": "grid-3",
+                    "images": [
+                        {
+                            "src": "images/Nupeak/Screen.png",
+                            "alt": "Power management schematic",
+                            "caption": "Power supply and voltage regulation"
+                        },
+                        {
+                            "src": "images/Nupeak/NupeakDPad.png",
+                            "alt": "Microcontroller schematic",
+                            "caption": "MCU and peripheral connections"
+                        },
+                        {
+                            "src": "images/Nupeak/NupeakTrig.png",
+                            "alt": "Sensor interface schematic",
+                            "caption": "Sensor interface and signal conditioning"
+                        }
+                    ]
+                },
+                {
+                    "type": "full-width-image",
+                    "src": "images/Nupeak/IMG_1456.jpeg",
+                    "alt": "Assembled PCB",
+                    "caption": "Fully assembled and tested board"
+                },
+                {
+                    "type": "overview",
+                    "heading": "Firmware & UI",
+                    "content": "",
+                    "bullets": [
+                        "<strong>Core 0:</strong> ROS Serial layer with custom service/client nodes exposing actuators and sensors to ROS Noetic",
+                        "<strong>Core 1:</strong> LVGL TFT interface built in SquareLine Studio for live status and control",
+                        "Splitting the cores keeps latency-sensitive I/O from ever blocking the render loop"
+                    ]
+                },
+                {
+                    "type": "gallery",
+                    "layout": "grid-2",
+                    "images": [
+                        {
+                            "src": "images/Nupeak/SquarelineUIV1.png",
+                            "alt": "UI V1",
+                            "caption": "V1 UI"
+                        },
+                        {
+                            "src": "images/Nupeak/SquarelineUIV2.png",
+                            "alt": "UI V2",
+                            "caption": "V2 UI: battery, tracking status, and recording count over ROS"
+                        }
+                    ]
+                },
+                {
+                    "type": "results",
+                    "heading": "Results",
+                    "content": "",
+                    "metrics": [
+                        {
+                            "value": "20s",
+                            "label": "Saved per recording"
+                        },
+                        {
+                            "value": "100%",
+                            "label": "PCB functional rate"
+                        },
+                        {
+                            "value": "7",
+                            "label": "Features added"
+                        }
+                    ]
+                },
+                {
+                    "type": "gallery",
+                    "layout": "grid-3",
+                    "images": [
+                        {
+                            "src": "images/Nupeak/Imitation Learning Controller.png",
+                            "alt": "Final integration",
+                            "caption": "Integrated into the imitation learning platform"
+                        },
+                        {
+                            "src": "images/Nupeak/Arduino.png",
+                            "alt": "Testing setup",
+                            "caption": "Bench testing with measurement equipment"
+                        },
+                        {
+                            "src": "images/Nupeak/test.jpeg",
+                            "alt": "LED RGB command test",
+                            "caption": "Testing LED RGB command"
+                        },
+                        {
+                            "src": "images/Nupeak/NupeakInject.png",
+                            "alt": "Injector board",
+                            "caption": "CAN + power injector board"
+                        },
+                        {
+                            "src": "images/Nupeak/fab.jpeg",
+                            "alt": "Fabrication",
+                            "caption": "Stencil fabrication"
+                        },
+                        {
+                            "src": "images/Nupeak/fab2.jpeg",
+                            "alt": "Assembled LED PCBs",
+                            "caption": "Assembled LED boards"
+                        },
+                        {
+                            "type": "video",
+                            "src": "images/Nupeak/mov1.MOV",
+                            "format": "mp4",
+                            "alt": "LVGL graphics test",
+                            "caption": "LVGL graphics export"
+                        },
+                        {
+                            "type": "video",
+                            "src": "images/Nupeak/mov2.MOV",
+                            "format": "mp4",
+                            "alt": "ROS Serial test",
+                            "caption": "ROS Serial test"
                         }
                     ]
                 }
