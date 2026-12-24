@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Graphics / Kevin Yuan</title>
+<link rel="icon" type="image/png" href="images/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.crumb { display: flex; justify-content: space-between; margin-top: clamp(72px, 12vh, 140px); }
+.ptitle { font-size: clamp(40px, 7.2vw, 120px); margin-top: 16px; }
+
+/* One poster per row, alternating sides down the page with generous gaps.
+   Each poster keeps its own shape; the page simply gets longer. */
+.gfx { margin-top: 160px; row-gap: 200px; }
+.poster { display: block; width: 100%; padding: 0; text-align: left; background: none; border: 0; color: inherit; font: inherit; cursor: zoom-in; }
+.poster img { display: block; width: 100%; height: auto; transition: transform .6s var(--ease); }
+.poster:hover img { transform: scale(1.02); }
+.poster .frame { overflow: hidden; }
+.g1 { grid-column: 1 / span 6; grid-row: 1; }
+.g2 { grid-column: 8 / span 4; grid-row: 2; }
+.g3 { grid-column: 3 / span 4; grid-row: 3; }
+.g4 { grid-column: 7 / span 5; grid-row: 4; }
+.g5 { grid-column: 2 / span 5; grid-row: 5; }
+
+dialog { border: 0; padding: 0; background: var(--bg); color: var(--fg); max-width: min(1100px, 100vw - 32px); width: 100%; margin: auto; }
+dialog::backdrop { background: rgba(0, 0, 0, 0.75); }
+.lb { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+.lb img { width: 100%; max-height: 86vh; object-fit: contain; background: var(--media); }
+.lb .txt { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.lb h3 { font-size: clamp(28px, 3vw, 44px); }
+.lb .close { margin-top: auto; align-self: flex-start; background: none; border: 0; color: inherit; cursor: pointer; }
+
+@media (max-width: 700px) {
+    .gfx { margin-top: 96px; row-gap: 120px; }
+    .g1, .g3, .g5 { grid-column: 1 / span 10; }
+    .poster { grid-row: auto; }
+    .g2, .g4 { grid-column: 3 / span 10; }
+    .lb { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="top label">
+        <a class="mark" href="index.html">K Y</a>
+        <nav data-nav></nav>
+    </div>
+
+    <div class="crumb label dim"><a href="index.html">[ ← Home ]</a><span id="count"></span></div>
+    <h1 class="ptitle display">Graphics</h1>
+
+    <div class="gfx grid12" id="gfx"></div>
+
+    <footer class="label dim"><span>© 2026 Kevin Yuan</span><span>[ <a href="#">Top</a> ]</span></footer>
+</div>
+
+<dialog id="lb">
+    <div class="lb">
+        <img id="lb-img" alt="">
+        <div class="txt">
+            <div class="label dim" id="lb-tag"></div>
+            <h3 class="display" id="lb-title"></h3>
+            <p class="label dim" id="lb-meta"></p>
+            <p id="lb-note"></p>
+            <button class="close label" type="button">[ Close ]</button>
+        </div>
+    </div>
+</dialog>
+
+<script src="js/site.js"></script>
+<script>
+window.render = data => {
+    const gfx = data.graphics;
+    document.getElementById('count').textContent = `${String(gfx.items.length).padStart(2, '0')} pieces`;
+    document.getElementById('gfx').innerHTML = gfx.items.map((g, i) => `
+        <button class="poster g${i + 1}" type="button" data-i="${i}">
+            <div class="frame"><img src="${img(g.src)}" alt="${g.alt}"></div>
+            <div class="cap label dim"><span>${g.designator} <span class="t">${g.title}</span></span><span>${g.year}</span></div>
+        </button>`).join('');
+
+    const lb = document.getElementById('lb');
+    document.querySelectorAll('.poster').forEach(btn => btn.addEventListener('click', () => {
+        const g = gfx.items[btn.dataset.i];
+        const im = document.getElementById('lb-img');
+        im.src = img(g.src); im.alt = g.alt;
+        document.getElementById('lb-tag').textContent = `${g.designator} / ${g.year}`;
+        document.getElementById('lb-title').textContent = g.title;
+        document.getElementById('lb-meta').textContent = g.meta;
+        document.getElementById('lb-note').innerHTML = g.note;
+        lb.showModal();
+    }));
+    lb.querySelector('.close').addEventListener('click', () => lb.close());
+    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+};
+</script>
+</body>
+</html>

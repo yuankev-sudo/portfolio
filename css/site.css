@@ -1,0 +1,63 @@
+/* Shared style for version B (main page + project page).
+   Type system
+   display  Geist 500, uppercase, tight tracking   (name, section heads, titles)
+   label    Geist Mono 11px, uppercase, open track (years, brackets, nav, metadata)
+   reading  Geist 400, sentence case               (body copy)
+   Layout is a 12-column grid throughout. */
+:root {
+    --bg: #f2f1ee;
+    --fg: #2a2727;
+    --dim: rgba(42, 39, 39, 0.48);
+    --hair: rgba(42, 39, 39, 0.16);
+    --media: #e6e4df;
+    --sans: "Geist", system-ui, sans-serif;
+    --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+    --gap: 16px;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+}
+@media (prefers-color-scheme: dark) {
+    :root { --bg: #131313; --fg: #ebe8e2; --dim: rgba(235, 232, 226, 0.45); --hair: rgba(235, 232, 226, 0.14); --media: #1d1d1d; }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    background: var(--bg); color: var(--fg);
+    font: 400 15px/1.5 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    padding: 16px 16px 96px;
+}
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--dim); }
+img { display: block; }
+.wrap { max-width: 1600px; margin: 0 auto; }
+.grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 var(--gap); }
+
+.label { font: 400 11px/1.6 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; }
+.dim { color: var(--dim); }
+.display { font-family: var(--sans); font-weight: 500; text-transform: uppercase; letter-spacing: -0.04em; line-height: 0.92; }
+
+/* Header bar */
+.top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 24px; }
+.top nav { min-width: 0; }
+.mark { font: 600 13px/1 var(--sans); letter-spacing: 0.5em; }
+
+/* Section heads */
+.sec { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--fg); padding-bottom: 10px; margin-top: 136px; }
+.sec h2 { font-size: clamp(36px, 5vw, 72px); }
+
+/* Image plate: a fixed frame with the image inset on a neutral mat, so
+   photos, renders and screenshots of any shape read as one set. */
+.plate { background: var(--media); position: relative; overflow: hidden; }
+.plate img { position: absolute; inset: 7%; width: 86%; height: 86%; object-fit: contain; }
+.plate.fill img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Caption line: index left, text, year right */
+.cap { display: flex; justify-content: space-between; gap: 16px; padding-top: 8px; margin-top: 8px; border-top: 1px solid var(--hair); }
+.cap .t { color: var(--fg); }
+
+footer { margin-top: 120px; padding-top: 12px; border-top: 1px solid var(--hair); display: flex; justify-content: space-between; }
+
+@media (max-width: 700px) {
+    .sec { margin-top: 96px; }
+}
+
+[data-nav] a[aria-current] { text-decoration: underline; text-underline-offset: 3px; }

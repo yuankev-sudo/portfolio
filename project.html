@@ -1,39 +1,161 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project - Kevin Yuan</title>
-    <link rel="icon" type="image/png" href="images/icon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/project-styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kevin Yuan</title>
+<link rel="icon" type="image/png" href="images/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+/* Project header */
+.crumb { display: flex; justify-content: space-between; margin-top: clamp(72px, 12vh, 140px); }
+.ptitle { font-size: clamp(40px, 7.2vw, 120px); margin-top: 16px; max-width: 14ch; }
+.facts { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--fg); row-gap: 20px; }
+.facts .lede { grid-column: 1 / span 6; font-size: 17px; line-height: 1.45; max-width: 44ch; }
+.facts .f { grid-column: span 2; }
+.facts .f.wide { grid-column: 7 / span 6; }
+.facts .k { margin-bottom: 4px; }
+/* Project images show at their own shape, with no frame behind them. */
+.hero-plate { margin-top: 48px; background: none; }
+.hero-plate img { position: static; width: auto; max-width: 100%; height: auto; max-height: 80vh; }
+
+/* Body: label column on the left, reading column on the right */
+.block { margin-top: 96px; align-items: start; }
+.block .lab { grid-column: 1 / span 3; padding-top: 4px; }
+.block .body { grid-column: 4 / span 7; }
+.block h3 { font-size: clamp(24px, 2.4vw, 36px); margin-bottom: 18px; }
+.block p { font-size: 17px; line-height: 1.55; max-width: 62ch; }
+.block p + p, .block p + ul { margin-top: 14px; }
+.block ul { list-style: none; max-width: 62ch; border-top: 1px solid var(--hair); }
+.block li { font-size: 16px; line-height: 1.5; padding: 12px 0 12px 44px; border-bottom: 1px solid var(--hair); position: relative; }
+.block li::before { content: attr(data-n); position: absolute; left: 0; top: 15px; font: 400 11px/1.6 var(--mono); color: var(--dim); }
+.block strong { font-weight: 500; }
+
+/* Figures */
+.figs { margin-top: 40px; row-gap: 32px; }
+.figs figure { grid-column: span 6; }
+.figs.n3 figure { grid-column: span 4; }
+.figs.solo figure { grid-column: 4 / span 9; }
+.figs { align-items: start; }
+.figs .plate { background: none; }
+.figs .plate img, .figs video { position: static; display: block; width: 100%; height: auto; max-height: 80vh; object-fit: contain; object-position: left top; }
+
+/* Metrics */
+.metrics { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.metric { border-top: 1px solid var(--fg); padding-top: 10px; }
+.metric .v { font-size: clamp(26px, 3vw, 44px); margin-bottom: 8px; }
+
+.video { position: relative; aspect-ratio: 16 / 9; background: var(--media); margin-top: 4px; }
+.video iframe, .video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* Prev / next */
+.pn { margin-top: 136px; border-top: 1px solid var(--fg); }
+.pn a { grid-column: span 6; padding: 14px 0 0; }
+.pn a.next { text-align: right; grid-column: 7 / span 6; }
+.pn .display { font-size: clamp(22px, 2.6vw, 40px); margin-top: 10px; }
+
+@media (max-width: 900px) {
+    .facts .lede { grid-column: 1 / -1; }
+    .facts .f { grid-column: span 4; }
+    .facts .f.wide { grid-column: 1 / -1; }
+    .block .lab, .block .body { grid-column: 1 / -1; }
+    .block .lab { margin-bottom: 10px; }
+    .figs.n3 figure { grid-column: span 6; }
+    .figs.solo figure { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+    .facts .f { grid-column: span 6; }
+    .figs figure, .figs.n3 figure { grid-column: 1 / -1; }
+    .metrics { grid-template-columns: minmax(0, 1fr); }
+    .block { margin-top: 72px; }
+    .pn a, .pn a.next { grid-column: 1 / -1; text-align: left; padding-bottom: 20px; }
+}
+</style>
 </head>
 <body>
-    <header>
-        <div class="header-content">
-            <h1><a href="index.html" class="home-link">Kevin Yuan<span class="wordmark-dot">.</span></a></h1>
-            <nav>
-                <a href="index.html#work"><span class="nav-idx">←</span>back to work</a>
-            </nav>
-        </div>
-    </header>
-
-    <div class="container">
-        <!-- Project content will be loaded dynamically -->
-        <div id="project-content"></div>
-
-        <footer>
-            <p>© 2026 Kevin Yuan</p>
-            <p>Hand-built. Revised more than strictly necessary.</p>
-        </footer>
+<div class="wrap">
+    <div class="top label">
+        <a class="mark" href="index.html">K Y</a>
+        <nav data-nav></nav>
     </div>
+    <main id="page"></main>
+    <footer class="label dim"><span>© 2026 Kevin Yuan</span><span>[ <a href="#">Top</a> ]</span></footer>
+</div>
 
-    <!-- Inline content editor: localhost only, inert once deployed.
-         Must load before the renderer so it can tag elements. -->
-    <script src="js/editor.js"></script>
-    <script src="js/project.js"></script>
+<script src="js/site.js"></script>
+<script>
+window.render = data => {
+    const projects = data.projects;
+    const id = new URLSearchParams(location.search).get('id');
+    const i = Math.max(0, projects.findIndex(p => p.id === id));
+    const p = projects[i];
+    const pad = n => String(n).padStart(2, '0');
+    document.title = `${p.title} / Kevin Yuan`;
+
+    let fig = 0, sec = 0;
+    const plate = item => item.type === 'video'
+        ? `<div class="plate"><video src="${img(item.src)}" playsinline muted loop autoplay></video></div>`
+        : `<div class="plate"><img src="${img(item.src)}" alt="${item.alt || ''}" loading="lazy"></div>`;
+    const figure = item => `<figure>${plate(item)}
+        <figcaption class="cap label dim"><span>Fig. ${pad(++fig)} <span class="t">${item.caption || ''}</span></span></figcaption></figure>`;
+    const bullets = list => list && list.length
+        ? `<ul>${list.map((b, n) => `<li data-n="${pad(n + 1)}">${b}</li>`).join('')}</ul>` : '';
+
+    const block = (s, inner) => `
+        <section class="block grid12">
+            <p class="lab label dim">${pad(++sec)}</p>
+            <div class="body">
+                ${s.heading ? `<h3 class="display">${s.heading}</h3>` : ''}
+                ${s.content ? `<p>${s.content}</p>` : ''}
+                ${inner || ''}
+            </div>
+        </section>`;
+
+    const section = s => {
+        switch (s.type) {
+            case 'gallery': {
+                const n = s.images.length;
+                const cls = n === 1 ? 'solo' : n % 3 === 0 ? 'n3' : '';
+                return `<div class="figs grid12 ${cls}">${s.images.map(figure).join('')}</div>`;
+            }
+            case 'full-width-image':
+                return `<div class="figs grid12 solo">${figure(s)}</div>`;
+            case 'results':
+                return block(s, s.metrics ? `<div class="metrics">${s.metrics.map(m =>
+                    `<div class="metric"><div class="v display">${m.value}</div><div class="label dim">${m.label}</div></div>`).join('')}</div>` : '');
+            case 'video': {
+                const v = s.youtube
+                    ? `<iframe src="https://www.youtube.com/embed/${s.youtube}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
+                    : `<video src="${img(s.src)}" controls playsinline muted loop></video>`;
+                return block({ ...s, content: '' }, `<div class="video">${v}</div>${s.caption ? `<p class="cap label dim">${s.caption}</p>` : ''}`);
+            }
+            default:
+                return block(s, bullets(s.bullets));
+        }
+    };
+
+    const prev = projects[i - 1], next = projects[i + 1];
+    const tools = p.techTags || p.tags;
+    document.getElementById('page').innerHTML = `
+        <div class="crumb label dim"><a href="work.html#archive">[ ← Embedded ]</a><span>No. ${pad(i + 1)} / ${pad(projects.length)}</span></div>
+        <h1 class="ptitle display">${p.title}</h1>
+        <div class="facts grid12">
+            <p class="lede">${p.subtitle}</p>
+            <div class="f label"><p class="k dim">Role</p>${p.meta.role}</div>
+            <div class="f label"><p class="k dim">Date</p>${p.date}</div>
+            <div class="f label"><p class="k dim">Team</p>${p.meta.teamSize}</div>
+            <div class="f wide label"><p class="k dim">Tools</p>${tools.join(' / ')}${p.github ? ` &nbsp;[ <a href="${p.github}" target="_blank" rel="noopener">GitHub ↗</a> ]` : ''}</div>
+        </div>
+        <div class="plate hero-plate"><img src="${img(p.thumbnail)}" alt=""></div>
+        ${p.sections.map(section).join('')}
+        <nav class="pn grid12 label">
+            ${prev ? `<a href="project.html?id=${prev.id}"><span class="dim">← ${pad(i)}</span><div class="display">${prev.title}</div></a>` : '<span></span>'}
+            ${next ? `<a class="next" href="project.html?id=${next.id}"><span class="dim">${pad(i + 2)} →</span><div class="display">${next.title}</div></a>` : ''}
+        </nav>`;
+};
+</script>
 </body>
 </html>
