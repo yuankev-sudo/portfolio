@@ -7,16 +7,17 @@
 <link rel="icon" type="image/png" href="images/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=EB+Garamond:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <style>
 /* Home. First screen: statement and contact side by side on the grid,
-   centred vertically, with the footer at the bottom.
+   centred vertically.
    Below it, one line and a photo that runs edge to edge. */
 body { padding-bottom: 0; }
 .wrap { min-height: calc(100vh - 32px); min-height: calc(100svh - 32px); display: flex; flex-direction: column; }
 .me { flex: 1; align-content: center; padding: 96px 0; }
 .me .k { margin-bottom: 14px; }
+.me .hello { font: 400 44px/1.05 "EB Garamond", Georgia, serif; letter-spacing: -0.015em; margin-bottom: 18px; }
 .me p { font-size: 15px; line-height: 1.55; }
 .me a { border-bottom: 1px solid var(--hair); }
 .me a:hover { border-color: var(--fg); color: inherit; }
@@ -29,7 +30,8 @@ body { padding-bottom: 0; }
 .contact { grid-column: 10 / span 3; }
 .contact ul { list-style: none; }
 .contact li { font-size: 15px; line-height: 1.55; }
-footer { margin-top: 0; }
+/* Holds the room the footer used to take, so the first screen keeps its balance. */
+.foot-space { height: 31px; }
 
 .home { margin-top: 160px; }
 .home .inner { max-width: 1600px; margin: 0 auto; }
@@ -60,9 +62,9 @@ footer { margin-top: 0; }
 
     <main class="me grid12">
         <div class="about">
-            <p class="k label dim">Hey, I'm Kevin</p>
-            <p>I study electronics, robotics and computers at the University of Michigan. I spend a lot of time thinking about embedded systems, building physical systems, and maybe way too much about the aesthetics of my work. I think a lot about how technology can contribute net positively to the people close around me, and by extension to our kind, heuristically.</p>
-            <p>On campus, I founded MARC, a combat robotics project team home to the most hardcore yet nonconformist engineers. I'm also part of <a href="https://shiftcreator.space" target="_blank" rel="noopener">Shift Creator Space</a>, which has given me a second home in the Midwest. I'm trying my best to learn guitar and be a better chef, and trying to be a bigger fan of books and <a id="lb" target="_blank" rel="noopener">movies</a> (always open to recs).</p>
+            <p class="hello">Hey, I'm Kevin</p>
+            <p>I study electronics, robotics and computers at the University of Michigan. I spend a lot of time breaking embedded systems, building physical systems, and thinking maybe way too much about the aesthetics of my work. I think a lot about how technology can contribute net positively to the people close around me, and by extension to our kind, heuristically.</p>
+            <p>On campus, I co-founded MARC, a combat robotics project team home to the most hardcore yet nonconformist engineers. I'm also part of <a href="https://shiftcreator.space" target="_blank" rel="noopener">Shift Creator Space</a>, which has given me a second home shared with the most wonderful creators and unconventional thinkers in the Midwest. I'm trying my best to learn guitar and be a better chef, and trying to be a bigger fan of books and <a id="lb" target="_blank" rel="noopener">movies</a> (always open to recs).</p>
             <p>You can choose your own adventure from here:</p>
             <ul class="paths label">
                 <li><a href="work.html">[ Work I do ]</a></li>
@@ -79,7 +81,7 @@ footer { margin-top: 0; }
         </div>
     </main>
 
-    <footer class="label dim"><span>© 2026 Kevin Yuan</span><span>Vancouver</span></footer>
+    <div class="foot-space" aria-hidden="true"></div>
 </div>
 
 <section class="home">
