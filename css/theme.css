@@ -1,0 +1,67 @@
+:root {
+    color-scheme: light;
+    --header-bg: rgba(242, 240, 233, 0.82);
+    --header-scrolled: rgba(242, 240, 233, 0.94);
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #181917;
+    --paper-2: #242620;
+    --ink: #f2f0e9;
+    --ink-soft: #b8b6ad;
+    --border: #44473e;
+    --pop: #ff7058;
+    --grid-line: rgba(242, 240, 233, 0.045);
+    --grid-major: rgba(242, 240, 233, 0.075);
+    --header-bg: rgba(24, 25, 23, 0.86);
+    --header-scrolled: rgba(24, 25, 23, 0.96);
+}
+
+header { background: var(--header-bg); }
+header.scrolled { background: var(--header-scrolled); }
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    min-width: 88px;
+    min-height: 44px;
+    padding: 0.5rem 0.7rem;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    font: 0.7rem var(--font-mono);
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--ink);
+}
+
+.theme-toggle:hover { border-color: var(--pop); box-shadow: 2px 2px 0 var(--pop); }
+.theme-toggle:focus-visible { outline: 2px solid var(--pop); outline-offset: 5px; }
+.theme-sun, [data-theme="dark"] .theme-moon { display: none; }
+[data-theme="dark"] .theme-sun { display: block; }
+
+/* Keep the printed graphics band and bright labels legible in either palette. */
+.graphics-section { --ink: #131210; --paper: #f2f0e9; }
+.marquee:not(.marquee-alt) .marquee-item,
+.project-date, .gfx-zoom, .lightbox-btn:hover { color: #131210; }
+::selection { color: #131210; }
+.gfx-lightbox-close { color: #f2f0e9; }
+[data-theme="dark"] .hl { background-image: linear-gradient(#566019, #566019); }
+[data-theme="dark"] .graphics-section .hl { background-image: linear-gradient(var(--acid), var(--acid)); }
+[data-theme="dark"] .marquee-alt .marquee-item::after { color: #566019; }
+
+@media (max-width: 1150px) {
+    .status { display: none; }
+}
+
+@media (max-width: 600px) {
+    .header-content { flex-wrap: wrap; gap: 0.75rem; }
+    .header-content h1 { margin-right: auto; }
+    .header-content nav { order: 3; width: 100%; justify-content: space-between; gap: 0.5rem; }
+    .theme-toggle { margin-left: auto; }
+    nav a .nav-idx { display: none; }
+}
