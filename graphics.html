@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Graphics &amp; Photography / Kevin Yuan</title>
+<title>Photography &amp; Graphics / Kevin Yuan</title>
 <link rel="icon" type="image/png" href="images/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
 
 /* One poster per row, alternating sides down the page with generous gaps.
    Each poster keeps its own shape; the page simply gets longer. */
-.gfx { margin-top: 160px; row-gap: 200px; }
+.gfx { margin-top: 48px; row-gap: 200px; }
 .poster { display: block; width: 100%; padding: 0; text-align: left; background: none; border: 0; color: inherit; font: inherit; cursor: zoom-in; }
 .poster img { display: block; width: 100%; height: auto; transition: transform .6s var(--ease); }
 .poster:hover img { transform: scale(1.02); }
@@ -28,9 +28,10 @@
 
 /* Photos: a packed two-column grid. The portrait fills the height of the
    two landscapes beside it, so every edge lines up. */
-#photography { scroll-margin-top: 48px; }
-.photo-head { margin-top: 160px; }
-.photo-head .crumb { margin-top: 0; }
+#graphics { scroll-margin-top: 48px; }
+.photo-loc { margin-top: 16px; }
+.gfx-head { margin-top: 160px; }
+.gfx-head .crumb { margin-top: 0; }
 .photos { margin-top: 48px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px var(--gap); }
 .p1 { grid-row: span 2; display: flex; flex-direction: column; }
 .p1 .frame { flex: 1; position: relative; }
@@ -54,11 +55,11 @@ dialog.photo { width: fit-content; max-width: calc(100vw - 32px); }
 .photo .close { margin: 0 0 0 auto; }
 
 @media (max-width: 700px) {
-    .gfx { margin-top: 96px; row-gap: 120px; }
+    .gfx { margin-top: 32px; row-gap: 120px; }
     .g1, .g3, .g5 { grid-column: 1 / span 10; }
     .poster { grid-row: auto; }
     .g2, .g4 { grid-column: 3 / span 10; }
-    .photo-head { margin-top: 120px; }
+    .gfx-head { margin-top: 120px; }
     .photos { margin-top: 32px; grid-template-columns: minmax(0, 1fr); }
     .p1 { display: block; grid-row: auto; }
     .p1 .frame img { position: static; height: auto; }
@@ -73,15 +74,15 @@ dialog.photo { width: fit-content; max-width: calc(100vw - 32px); }
         <nav data-nav></nav>
     </div>
 
-    <div class="crumb label dim"><a href="index.html">[ ← Home ]</a><span>[ <a href="#photography">Photography ↓</a> ]</span><span id="count"></span></div>
-    <h1 class="ptitle display">Graphics</h1>
+    <div class="crumb label dim"><a href="index.html">[ ← Home ]</a><span>[ <a href="#graphics">Graphics ↓</a> ]</span><span id="photo-count"></span></div>
+    <h1 class="ptitle display">Photography</h1>
+    <p class="photo-loc label dim" id="photo-loc"></p>
+    <div class="photos" id="photos"></div>
 
-    <div class="gfx grid12" id="gfx"></div>
-
-    <section class="photo-head">
-        <div class="crumb label dim"><span id="photo-loc"></span><span id="photo-count"></span></div>
-        <h2 class="ptitle display" id="photography">Photography</h2>
-        <div class="photos" id="photos"></div>
+    <section class="gfx-head">
+        <div class="crumb label dim"><span>Posters and marks</span><span id="count"></span></div>
+        <h2 class="ptitle display" id="graphics">Graphics</h2>
+        <div class="gfx grid12" id="gfx"></div>
     </section>
 
     <footer class="label dim"><span>© 2026 Kevin Yuan</span><span>[ <a href="#">Top</a> ]</span></footer>
@@ -116,7 +117,7 @@ window.render = data => {
     document.getElementById('photo-count').textContent = `${String(photos.items.length).padStart(2, '0')} photos`;
     document.getElementById('photos').innerHTML = photos.items.map((p, i) => `
         <button class="poster p${i + 1}" type="button" data-photo="${i}">
-            <div class="frame"><img src="${img(p.src)}" alt="${p.alt}" width="${p.width}" height="${p.height}" loading="lazy"></div>
+            <div class="frame"><img src="${img(p.src)}" alt="${p.alt}" width="${p.width}" height="${p.height}"></div>
             <div class="cap label dim"><span>${p.designator} <span class="t">${p.title}</span></span></div>
         </button>`).join('');
 
@@ -133,8 +134,8 @@ window.render = data => {
         document.getElementById('lb-note').innerHTML = g.note || '';
         lb.showModal();
     }));
-    // The section is filled in after load, so a #photography link has to be re-applied.
-    if (location.hash === '#photography') document.getElementById('photography').scrollIntoView();
+    // The section is filled in after load, so a #graphics link has to be re-applied.
+    if (location.hash === '#graphics') document.getElementById('graphics').scrollIntoView();
     lb.querySelector('.close').addEventListener('click', () => lb.close());
     lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
 };
