@@ -1182,5 +1182,55 @@
                 "alt": "Black and white sheet of logo marks combining a treble clef with a lowercase g, and logotype lockups"
             }
         ]
+    },
+    "photography": {
+        "location": "Pictured Rocks, Michigan",
+        "items": [
+            {
+                "id": "chapel-rock",
+                "designator": "P01",
+                "title": "Chapel Rock",
+                "src": "images/photography/chapel-rock.jpg",
+                "alt": "Lone pine growing on top of a weathered sandstone pillar, with the lake behind it",
+                "width": 1329,
+                "height": 2000
+            },
+            {
+                "id": "grand-portal-point",
+                "designator": "P02",
+                "title": "Grand Portal Point",
+                "src": "images/photography/grand-portal-point.jpg",
+                "alt": "Sandstone cliff with a natural arch topped by autumn trees, above deep blue Lake Superior",
+                "width": 2000,
+                "height": 1329
+            },
+            {
+                "id": "sandstone-ledge",
+                "designator": "P03",
+                "title": "Sandstone ledge",
+                "src": "images/photography/sandstone-ledge.jpg",
+                "alt": "Pale sandstone ledge with a small window in it over turquoise water, framed by autumn leaves",
+                "width": 2000,
+                "height": 1329
+            },
+            {
+                "id": "shoreline",
+                "designator": "P04",
+                "title": "Shoreline",
+                "src": "images/photography/shoreline.jpg",
+                "alt": "Blue evening light on wet sand as waves roll in along a tree-lined beach",
+                "width": 2000,
+                "height": 1329
+            },
+            {
+                "id": "last-light",
+                "designator": "P05",
+                "title": "Last light",
+                "src": "images/photography/last-light.jpg",
+                "alt": "Orange sunset over the lake with silhouetted pines and light reflecting on wet sand",
+                "width": 2000,
+                "height": 1329
+            }
+        ]
     }
 }

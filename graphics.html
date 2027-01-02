@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Graphics / Kevin Yuan</title>
+<title>Graphics &amp; Photography / Kevin Yuan</title>
 <link rel="icon" type="image/png" href="images/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,6 +26,16 @@
 .g4 { grid-column: 7 / span 5; grid-row: 4; }
 .g5 { grid-column: 2 / span 5; grid-row: 5; }
 
+/* Photos: a packed two-column grid. The portrait fills the height of the
+   two landscapes beside it, so every edge lines up. */
+#photography { scroll-margin-top: 48px; }
+.photo-head { margin-top: 160px; }
+.photo-head .crumb { margin-top: 0; }
+.photos { margin-top: 48px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px var(--gap); }
+.p1 { grid-row: span 2; display: flex; flex-direction: column; }
+.p1 .frame { flex: 1; position: relative; }
+.p1 .frame img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+
 dialog { border: 0; padding: 0; background: var(--bg); color: var(--fg); max-width: min(1100px, 100vw - 32px); width: 100%; margin: auto; }
 dialog::backdrop { background: rgba(0, 0, 0, 0.75); }
 .lb { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
@@ -34,11 +44,24 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.75); }
 .lb h3 { font-size: clamp(28px, 3vw, 44px); }
 .lb .close { margin-top: auto; align-self: flex-start; background: none; border: 0; color: inherit; cursor: pointer; }
 
+/* Photos open large, with just a caption line underneath. */
+dialog.photo { width: fit-content; max-width: calc(100vw - 32px); }
+.photo .lb { display: block; }
+.photo .lb img { width: auto; max-width: 100%; max-height: calc(100vh - 96px); margin: 0 auto; }
+.photo .txt { flex-direction: row; align-items: baseline; gap: 16px; padding: 12px 16px; }
+.photo .lb h3 { font: inherit; letter-spacing: inherit; }
+.photo #lb-meta, .photo #lb-note { display: none; }
+.photo .close { margin: 0 0 0 auto; }
+
 @media (max-width: 700px) {
     .gfx { margin-top: 96px; row-gap: 120px; }
     .g1, .g3, .g5 { grid-column: 1 / span 10; }
     .poster { grid-row: auto; }
     .g2, .g4 { grid-column: 3 / span 10; }
+    .photo-head { margin-top: 120px; }
+    .photos { margin-top: 32px; grid-template-columns: minmax(0, 1fr); }
+    .p1 { display: block; grid-row: auto; }
+    .p1 .frame img { position: static; height: auto; }
     .lb { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
@@ -50,10 +73,16 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.75); }
         <nav data-nav></nav>
     </div>
 
-    <div class="crumb label dim"><a href="index.html">[ ← Home ]</a><span id="count"></span></div>
+    <div class="crumb label dim"><a href="index.html">[ ← Home ]</a><span>[ <a href="#photography">Photography ↓</a> ]</span><span id="count"></span></div>
     <h1 class="ptitle display">Graphics</h1>
 
     <div class="gfx grid12" id="gfx"></div>
+
+    <section class="photo-head">
+        <div class="crumb label dim"><span id="photo-loc"></span><span id="photo-count"></span></div>
+        <h2 class="ptitle display" id="photography">Photography</h2>
+        <div class="photos" id="photos"></div>
+    </section>
 
     <footer class="label dim"><span>© 2026 Kevin Yuan</span><span>[ <a href="#">Top</a> ]</span></footer>
 </div>
@@ -82,17 +111,30 @@ window.render = data => {
             <div class="cap label dim"><span>${g.designator} <span class="t">${g.title}</span></span><span>${g.year}</span></div>
         </button>`).join('');
 
+    const photos = data.photography;
+    document.getElementById('photo-loc').textContent = photos.location;
+    document.getElementById('photo-count').textContent = `${String(photos.items.length).padStart(2, '0')} photos`;
+    document.getElementById('photos').innerHTML = photos.items.map((p, i) => `
+        <button class="poster p${i + 1}" type="button" data-photo="${i}">
+            <div class="frame"><img src="${img(p.src)}" alt="${p.alt}" width="${p.width}" height="${p.height}" loading="lazy"></div>
+            <div class="cap label dim"><span>${p.designator} <span class="t">${p.title}</span></span></div>
+        </button>`).join('');
+
     const lb = document.getElementById('lb');
     document.querySelectorAll('.poster').forEach(btn => btn.addEventListener('click', () => {
-        const g = gfx.items[btn.dataset.i];
+        const isPhoto = 'photo' in btn.dataset;
+        const g = isPhoto ? photos.items[btn.dataset.photo] : gfx.items[btn.dataset.i];
+        lb.classList.toggle('photo', isPhoto);
         const im = document.getElementById('lb-img');
         im.src = img(g.src); im.alt = g.alt;
-        document.getElementById('lb-tag').textContent = `${g.designator} / ${g.year}`;
+        document.getElementById('lb-tag').textContent = isPhoto ? g.designator : `${g.designator} / ${g.year}`;
         document.getElementById('lb-title').textContent = g.title;
-        document.getElementById('lb-meta').textContent = g.meta;
-        document.getElementById('lb-note').innerHTML = g.note;
+        document.getElementById('lb-meta').textContent = g.meta || '';
+        document.getElementById('lb-note').innerHTML = g.note || '';
         lb.showModal();
     }));
+    // The section is filled in after load, so a #photography link has to be re-applied.
+    if (location.hash === '#photography') document.getElementById('photography').scrollIntoView();
     lb.querySelector('.close').addEventListener('click', () => lb.close());
     lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
 };
